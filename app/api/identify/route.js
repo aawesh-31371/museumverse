@@ -9,6 +9,18 @@ import { sampleArtifacts } from "@/lib/sample-artifacts";
 export const runtime = "nodejs";
 
 const THRESHOLD = Number(process.env.MATCH_THRESHOLD || 10);
+let sampleHashesPromise;
+
+function getSampleHashes() {
+  sampleHashesPromise ||= Promise.all(sampleArtifacts.map(async (item) => {
+    const reference = await readFile(path.join(process.cwd(), "public", item.imageUrl.replace(/^\//, "")));
+    return { item, hash: await dHash(reference) };
+  })).catch((error) => {
+    sampleHashesPromise = null;
+    throw error;
+  });
+  return sampleHashesPromise;
+}
 
 export async function POST(req) {
   try {
@@ -28,10 +40,9 @@ export async function POST(req) {
     const hash = await dHash(buffer);
 
     let starterMatch = null;
-    for (const item of sampleArtifacts) {
-      const reference = await readFile(path.join(process.cwd(), "public", item.imageUrl.replace(/^\//, "")));
-      const distance = hamming(hash, await dHash(reference));
-      if (!starterMatch || distance < starterMatch.distance) starterMatch = { item, distance };
+    for (const sample of await getSampleHashes()) {
+      const distance = hamming(hash, sample.hash);
+      if (!starterMatch || distance < starterMatch.distance) starterMatch = { item: sample.item, distance };
     }
     if (starterMatch && starterMatch.distance <= THRESHOLD) {
       const { item, distance } = starterMatch;
@@ -45,6 +56,12 @@ export async function POST(req) {
         url: item.url,
         imageUrl: item.imageUrl,
       });
+    }
+
+    // Avoid a guaranteed local MongoDB connection timeout on deployments where
+    // no database is configured; proceed directly to the image-history fallback.
+    if (!process.env.MONGODB_URI) {
+      return NextResponse.json({ error: "No stored exhibit match; continue with image history search." }, { status: 404 });
     }
 
     try {

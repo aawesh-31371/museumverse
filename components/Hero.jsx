@@ -9,17 +9,43 @@ const HERO_IMAGE = "/hero.jpeg";
 
 let imageCaptionerPromise;
 
-async function captionUploadedImage(file) {
-  const { pipeline } = await import(
+function loadImageCaptioner() {
+  imageCaptionerPromise ||= import(
     /* webpackIgnore: true */
     "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/+esm"
-  );
-  imageCaptionerPromise ||= pipeline(
+  ).then(({ pipeline }) => pipeline(
     "image-to-text",
     "Xenova/vit-gpt2-image-captioning",
     { dtype: "q8" }
-  );
-  const captions = await (await imageCaptionerPromise)(file, { max_new_tokens: 40 });
+  )).catch((error) => {
+    imageCaptionerPromise = null;
+    throw error;
+  });
+  return imageCaptionerPromise;
+}
+
+async function prepareImage(file) {
+  if (file.size <= 1_200_000 || typeof createImageBitmap !== "function") return file;
+  try {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, 1280 / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    const context = canvas.getContext("2d", { alpha: false });
+    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.78));
+    if (!blob) return file;
+    return new File([blob], file.name.replace(/\.[^.]+$/, ".jpg"), { type: "image/jpeg" });
+  } catch {
+    return file;
+  }
+}
+
+async function captionUploadedImage(file) {
+  const captioner = await loadImageCaptioner();
+  const captions = await captioner(file, { max_new_tokens: 40 });
   return captions?.[0]?.generated_text?.trim() || "";
 }
 
@@ -68,6 +94,17 @@ export default function Hero() {
     setFallbackQuery("");
     setApiError("");
     setStatus("idle");
+
+    // Start loading the fallback model while the visitor reviews their photo.
+    // The model promise is shared with the recognition action below.
+    if (typeof window !== "undefined") {
+      const warmModel = () => { void loadImageCaptioner().catch(() => {}); };
+      if (window.requestIdleCallback) {
+        window.requestIdleCallback(warmModel, { timeout: 1500 });
+      } else {
+        window.setTimeout(warmModel, 250);
+      }
+    }
   }
 
   function removeImage() {
@@ -89,15 +126,16 @@ export default function Hero() {
     setApiError("");
 
     try {
+      const recognitionFile = await prepareImage(file);
       const body = new FormData();
-      body.append("image", file);
+      body.append("image", recognitionFile);
       const res = await fetch("/api/identify", { method: "POST", body });
       const data = await res.json();
       if (!res.ok && res.status === 404) {
         setStatus("captioning");
         setApiError("This photo is not in the supported exhibit set. Recognizing it on your device… The first use may take a little longer while the free model downloads.");
         try {
-          const caption = await captionUploadedImage(file);
+          const caption = await captionUploadedImage(recognitionFile);
           if (caption) {
             router.push(`/search?q=${encodeURIComponent(caption)}&mode=image`);
             return;
@@ -192,12 +230,6 @@ export default function Hero() {
               className="rounded-full border border-[#f4ede0]/20 px-7 py-3 text-sm text-[#f4ede0]/70 transition hover:bg-white/5"
             >
               Browse Collections
-            </a>
-            <a
-              href="/ar"
-              className="inline-flex rounded-full border border-[#d9ad6f]/50 px-7 py-3 text-sm text-[#d9ad6f] transition hover:bg-[#d9ad6f]/10 md:hidden"
-            >
-              Scan with Camera
             </a>
           </div>
         </div>
