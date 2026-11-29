@@ -62,26 +62,26 @@ export default function CollectionGallery({ exhibits, databaseUnavailable = fals
   }
 
   return (
-    <main className="min-h-screen bg-[#0b0a08] px-5 py-8 text-[#f4ede0] sm:px-8">
+    <main className="pastora-collection-page min-h-screen bg-[#101512] px-5 py-8 text-[#f2eadc] sm:px-8">
       <div className="mx-auto max-w-7xl">
-        <a href="/" className="text-sm text-[#d9ad6f] transition hover:text-[#edc992]">← MuseumVerse</a>
         <div className="mt-7"><ArtifactSearchBar compact /></div>
 
-        <header className="mt-12">
-          <p className="text-xs uppercase tracking-[0.3em] text-[#d9ad6f]">MuseumVerse collection</p>
-          <h1 className="mt-4 font-serif text-4xl sm:text-5xl">Explore the exhibits</h1>
-          <p className="mt-4 max-w-2xl text-sm leading-6 text-white/55">
-            Open an exhibit to read its history and explore its available media.
+        <header className="mt-14 max-w-3xl">
+          <p className="pastora-eyebrow">The Pastora collection · Index of stories</p>
+          <h1 className="mt-4 font-serif text-5xl leading-[1.05] sm:text-6xl">Meet the things that <em className="text-[#d98e6b]">outlasted us.</em></h1>
+          <p className="mt-5 max-w-2xl text-sm leading-7 text-white/55">
+            Browse supported exhibits, search by period, or bring a public-domain artwork into your collection.
           </p>
         </header>
 
-        <section className="mt-8 rounded-2xl border border-[#d9ad6f]/20 bg-white/[0.025] p-5 sm:p-6">
-          <h2 className="font-serif text-2xl">Add artworks from a museum</h2>
-          <p className="mt-2 text-sm leading-6 text-white/50">Search the Art Institute of Chicago’s public-domain catalog, then add a record and image to MuseumVerse.</p>
+        <section className="mt-8 rounded-2xl border border-[#d98e6b]/20 bg-white/[0.025] p-5 sm:p-6">
+          <p className="pastora-eyebrow">Expand the archive</p>
+          <h2 className="mt-3 font-serif text-3xl">Borrowed from the public domain.</h2>
+          <p className="mt-2 text-sm leading-6 text-white/50">Search the Art Institute of Chicago’s open catalog and add a record to the Pastora collection.</p>
           <form onSubmit={searchMuseum} className="mt-4 flex flex-col gap-3 sm:flex-row">
             <label className="sr-only" htmlFor="museum-search">Search museum artworks</label>
-            <input id="museum-search" value={museumQuery} onChange={(event) => setMuseumQuery(event.target.value)} minLength={2} maxLength={100} required placeholder="Try ‘ancient sculpture’ or an artwork title" className="min-w-0 flex-1 rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none placeholder:text-white/35 focus:border-[#d9ad6f]/60" />
-            <button disabled={museumBusy} className="rounded-xl bg-[#d9ad6f] px-5 py-3 text-sm font-medium text-[#17120b] disabled:opacity-50">{museumBusy ? "Please wait…" : "Search museum"}</button>
+            <input id="museum-search" value={museumQuery} onChange={(event) => setMuseumQuery(event.target.value)} minLength={2} maxLength={100} required placeholder="Try ‘ancient sculpture’ or an artwork title" className="min-w-0 flex-1 rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none placeholder:text-white/35 focus:border-[#d98e6b]/60" />
+            <button disabled={museumBusy} className="rounded-xl bg-[#d98e6b] px-5 py-3 text-sm font-medium text-[#17120b] disabled:opacity-50">{museumBusy ? "Please wait…" : "Search museum"}</button>
           </form>
           {museumMessage && <p role="status" className="mt-3 text-sm text-[#e5c28f]">{museumMessage}</p>}
           {museumResults.length > 0 && <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -92,7 +92,7 @@ export default function CollectionGallery({ exhibits, databaseUnavailable = fals
                 <h3 className="font-serif text-lg leading-snug">{item.name}</h3>
                 <p className="mt-1 text-xs text-white/45">{[item.artist, item.period].filter(Boolean).join(" · ")}</p>
                 {item.summary && <p className="mt-3 line-clamp-3 text-xs leading-5 text-white/55">{item.summary}</p>}
-                <button type="button" onClick={() => importArtwork(item.id)} disabled={museumBusy || item.imported || !museumDatabaseAvailable} className="mt-4 w-full rounded-lg border border-[#d9ad6f]/35 px-3 py-2 text-sm text-[#e5c28f] disabled:opacity-45">{item.imported ? "Already in collection" : museumDatabaseAvailable ? "Add to collection" : "Connect MongoDB to add"}</button>
+                <button type="button" onClick={() => importArtwork(item.id)} disabled={museumBusy || item.imported || !museumDatabaseAvailable} className="mt-4 w-full rounded-lg border border-[#d98e6b]/35 px-3 py-2 text-sm text-[#e5c28f] disabled:opacity-45">{item.imported ? "Already in collection" : museumDatabaseAvailable ? "Add to collection" : "Connect MongoDB to add"}</button>
               </div>
             </li>)}
           </ul>}
@@ -108,14 +108,14 @@ export default function CollectionGallery({ exhibits, databaseUnavailable = fals
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search by name or period"
-              className="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white outline-none placeholder:text-white/35 focus:border-[#d9ad6f]/60"
+              className="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white outline-none placeholder:text-white/35 focus:border-[#d98e6b]/60"
             />
             <label className="sr-only" htmlFor="collection-period">Filter by period</label>
             <select
               id="collection-period"
               value={period}
               onChange={(event) => setPeriod(event.target.value)}
-              className="rounded-xl border border-white/10 bg-[#15130f] px-4 py-3 text-sm text-white/80 outline-none focus:border-[#d9ad6f]/60"
+              className="rounded-xl border border-white/10 bg-[#15130f] px-4 py-3 text-sm text-white/80 outline-none focus:border-[#d98e6b]/60"
             >
               <option value="all">All periods</option>
               {periods.map((value) => <option key={value} value={value}>{value}</option>)}
@@ -124,7 +124,7 @@ export default function CollectionGallery({ exhibits, databaseUnavailable = fals
         )}
 
         {databaseUnavailable && (
-          <div className="mt-6 rounded-xl border border-[#d9ad6f]/20 bg-[#d9ad6f]/[0.05] px-5 py-4 text-sm text-[#e7d2af]/80">
+          <div className="mt-6 rounded-xl border border-[#d98e6b]/20 bg-[#d98e6b]/[0.05] px-5 py-4 text-sm text-[#e7d2af]/80">
             Showing the included starter exhibit. Connect MongoDB to save imported artworks and build a persistent collection.
           </div>
         )}
@@ -145,19 +145,19 @@ export default function CollectionGallery({ exhibits, databaseUnavailable = fals
             </p>
             <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {filtered.map((exhibit) => (
-                <li key={exhibit.id} className="group overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.03] transition hover:border-[#d9ad6f]/35">
+                <li key={exhibit.id} className="group overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.03] transition hover:border-[#d98e6b]/35">
                   <a href={`/artifacts/${exhibit.id}`} className="block h-full">
                     {exhibit.imageUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={exhibit.imageUrl} alt={exhibit.name} className="h-56 w-full bg-black/20 object-cover transition group-hover:scale-[1.02]" />
                     ) : (
-                      <div className="grid h-56 place-items-center bg-white/[0.03] font-serif text-4xl text-[#d9ad6f]/35">M</div>
+                      <div className="grid h-56 place-items-center bg-white/[0.03] font-serif text-4xl text-[#d98e6b]/35">M</div>
                     )}
                     <div className="p-6">
-                      {exhibit.period && <p className="text-[11px] uppercase tracking-wider text-[#d9ad6f]/70">{exhibit.period}</p>}
+                      {exhibit.period && <p className="text-[11px] uppercase tracking-wider text-[#d98e6b]/70">{exhibit.period}</p>}
                       <h2 className="mt-2 font-serif text-2xl leading-tight">{exhibit.name}</h2>
                       <p className="mt-3 line-clamp-3 text-sm leading-6 text-white/55">{exhibit.summary}</p>
-                      <p className="mt-5 text-sm text-[#d9ad6f]">Read exhibit history →</p>
+                      <p className="mt-5 text-sm text-[#d98e6b]">Read exhibit history →</p>
                     </div>
                   </a>
                 </li>

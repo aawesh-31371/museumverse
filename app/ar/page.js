@@ -1,7 +1,7 @@
 import ARScanner from "@/components/ARScanner";
 
 export const metadata = {
-  title: "AR Exhibit Scanner | MuseumVerse",
+  title: "Camera Guide | Pastora",
   description: "Point your camera at a supported exhibit to explore its story.",
 };
 

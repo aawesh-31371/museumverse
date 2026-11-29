@@ -7,8 +7,8 @@ import { sampleArtifacts } from "@/lib/sample-artifacts";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Exhibit History | MuseumVerse",
-  description: "Explore the history of a MuseumVerse exhibit.",
+  title: "Exhibit Story | Pastora",
+  description: "Explore the history behind a Pastora exhibit.",
 };
 
 export default async function ArtifactHistoryPage({ params }) {
@@ -24,24 +24,20 @@ export default async function ArtifactHistoryPage({ params }) {
   if (!artifact) notFound();
 
   return (
-    <main className="min-h-screen bg-[#0b0a08] px-5 py-8 text-[#f4ede0] sm:px-8">
+    <main className="pastora-history-page min-h-screen bg-[#101512] px-5 py-8 text-[#f2eadc] sm:px-8">
       <div className="mx-auto max-w-5xl">
-        <a href="/collections" className="text-sm text-[#d9ad6f] transition hover:text-[#edc992]">
-          ← Back to collection
-        </a>
-
-        <article className="mt-8 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03]">
+        <article className="mt-8 overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.03]">
           {artifact.imageUrl && (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={artifact.imageUrl}
               alt={artifact.name}
-              className="max-h-[560px] w-full bg-black/30 object-contain"
+              className="max-h-[620px] w-full bg-black/30 object-contain"
             />
           )}
 
           <div className="mx-auto max-w-3xl px-6 py-10 sm:px-10 sm:py-14">
-            <p className="text-xs uppercase tracking-[0.3em] text-[#d9ad6f]">Exhibit history</p>
+            <p className="pastora-eyebrow">Pastora field record · Exhibit story</p>
             <h1 className="mt-4 font-serif text-4xl leading-tight sm:text-5xl">{artifact.name}</h1>
             {artifact.period && (
               <p className="mt-3 text-sm uppercase tracking-wide text-white/50">{artifact.period}</p>
@@ -66,7 +62,7 @@ export default async function ArtifactHistoryPage({ params }) {
             )}
             {artifact.modelUrl && (
               <a
-                className="mt-8 inline-flex text-sm text-[#d9ad6f] underline underline-offset-4"
+                className="mt-8 inline-flex text-sm text-[#d98e6b] underline underline-offset-4"
                 href={artifact.modelUrl}
                 target="_blank"
                 rel="noreferrer"
@@ -76,7 +72,7 @@ export default async function ArtifactHistoryPage({ params }) {
             )}
             {artifact.url && (
               <a
-                className="mt-8 inline-flex text-sm text-[#d9ad6f] underline underline-offset-4"
+                className="mt-8 inline-flex text-sm text-[#d98e6b] underline underline-offset-4"
                 href={artifact.url}
                 target="_blank"
                 rel="noreferrer"
@@ -89,6 +85,10 @@ export default async function ArtifactHistoryPage({ params }) {
                 Artwork information: <a className="underline underline-offset-4" href="https://www.artic.edu/" target="_blank" rel="noreferrer">Art Institute of Chicago</a> (CC BY 4.0). Image is from a public-domain record.
               </p>
             )}
+            <div className="mt-12 border-t border-white/10 pt-6">
+              <p className="text-[10px] uppercase tracking-[.22em] text-white/35">Keep following the thread</p>
+              <a className="mt-3 inline-flex text-sm text-[#d98e6b]" href="/collections">Return to the collection <span className="ml-3">→</span></a>
+            </div>
           </div>
         </article>
       </div>

@@ -83,7 +83,7 @@ export async function POST(req) {
     if (!best || best.distance > THRESHOLD) {
       return NextResponse.json(
         {
-          error: "No supported exhibit matched this photo. Try a clear image of an exhibit in the MuseumVerse collection.",
+          error: "No supported exhibit matched this photo. Try a clear image of an exhibit in the Pastora collection.",
         },
         { status: 404 }
       );

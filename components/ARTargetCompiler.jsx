@@ -64,10 +64,10 @@ export default function ARTargetCompiler() {
   }
 
   return (
-    <main className="min-h-screen bg-[#0b0a08] px-5 py-10 text-[#f4ede0] sm:px-8">
+    <main className="min-h-screen bg-[#101512] px-5 py-10 text-[#f2eadc] sm:px-8">
       <div className="mx-auto max-w-3xl">
-        <a href="/ar" className="text-sm text-[#d9ad6f] hover:text-[#edc992]">← Back to AR scanner</a>
-        <p className="mt-10 text-xs uppercase tracking-[0.3em] text-[#d9ad6f]">Local target setup</p>
+        <a href="/ar" className="text-sm text-[#d98e6b] hover:text-[#e8a486]">← Back to AR scanner</a>
+        <p className="mt-10 text-xs uppercase tracking-[0.3em] text-[#d98e6b]">Local target setup</p>
         <h1 className="mt-3 font-serif text-4xl">Prepare the Dancing Girl image</h1>
         <p className="mt-4 max-w-2xl text-sm leading-7 text-white/65">
           MindAR analyzes the exhibit image in this browser and saves the compiled tracking data to this development project.
@@ -82,12 +82,12 @@ export default function ARTargetCompiler() {
             <button
               onClick={compileTarget}
               disabled={!ready || busy}
-              className="mt-6 rounded-full bg-[#d9ad6f] px-6 py-3 text-sm font-semibold text-[#17120c] disabled:cursor-wait disabled:opacity-40"
+              className="mt-6 rounded-full bg-[#d98e6b] px-6 py-3 text-sm font-semibold text-[#171512] disabled:cursor-wait disabled:opacity-40"
             >
               {busy ? "Compiling…" : "Compile and save target"}
             </button>
             <p aria-live="polite" className="mt-4 text-sm text-white/65">{message}</p>
-            {busy && <progress className="mt-3 h-1.5 w-full accent-[#d9ad6f]" max="100" value={progress} />}
+            {busy && <progress className="mt-3 h-1.5 w-full accent-[#d98e6b]" max="100" value={progress} />}
           </div>
         </div>
       </div>

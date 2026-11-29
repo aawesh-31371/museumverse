@@ -1,8 +1,10 @@
 import "./globals.css";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
 
 export const metadata = {
-  title: "MuseumVerse – Scan, Discover, Experience",
-  description: "Scan an exhibit or monument and uncover its history instantly.",
+  title: "Pastora — Stories across time",
+  description: "Meet the objects, places, and people that shaped our shared past.",
 };
 
 export default function RootLayout({ children }) {
@@ -21,7 +23,11 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
-      <body className="bg-[#0b0a08] text-[#f4ede0] antialiased">{children}</body>
+      <body className="bg-[#101512] text-[#f2eadc] antialiased">
+        <SiteHeader />
+        {children}
+        <SiteFooter />
+      </body>
     </html>
   );
 }

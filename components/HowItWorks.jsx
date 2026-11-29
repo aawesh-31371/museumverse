@@ -7,7 +7,7 @@ const steps = [
         <path d="m21 15-5-5L5 21" />
       </svg>
     ),
-    title: "Take or upload a photo",
+    title: "Take or choose a photo",
     text: "Use a photo of a statue, building, monument or any exhibit you encounter.",
   },
   {
@@ -18,7 +18,7 @@ const steps = [
       </svg>
     ),
     title: "We check our collection first",
-    text: "Your photo is compared with every artifact already in the MuseumVerse database.",
+    text: "Your image is compared with the exhibit records that Pastora can recognize.",
   },
   {
     icon: (
@@ -27,24 +27,24 @@ const steps = [
       </svg>
     ),
     title: "Uncover its full history",
-    text: "If nothing matches locally, we look it up online and save the result for future visitors.",
+    text: "Open the record, read the context, and continue to its source for more.",
   },
 ];
 
 export default function HowItWorks() {
   return (
-    <section id="how" className="relative overflow-hidden border-t border-white/[0.06] bg-[#0d0c09]">
+    <section id="how" className="pastora-how-section relative overflow-hidden border-t border-white/[0.06] bg-[#151c18]">
       {/* Subtle radial glow */}
-      <div className="pointer-events-none absolute left-1/2 top-0 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-[#d9ad6f]/[0.04] blur-[120px]" />
+      <div className="pointer-events-none absolute left-1/2 top-0 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-[#d98e6b]/[0.04] blur-[120px]" />
 
       <div className="relative mx-auto max-w-7xl px-6 py-28 md:px-12 md:py-36">
         <div className="text-center">
-          <p className="text-xs uppercase tracking-[0.35em] text-[#d9ad6f]">
-            Simple & Powerful
+          <p className="text-xs uppercase tracking-[0.35em] text-[#d98e6b]">
+            Three gentle steps
           </p>
           <h2 className="mx-auto mt-5 max-w-2xl font-serif text-4xl font-medium leading-tight md:text-5xl">
-            From a photo to the full story{" "}
-            <span className="italic text-[#d9ad6f]">in seconds.</span>
+            From looking to{" "}
+            <span className="italic text-[#d98e6b]">understanding.</span>
           </h2>
         </div>
 
@@ -52,18 +52,18 @@ export default function HowItWorks() {
           {steps.map((s, i) => (
             <li
               key={s.title}
-              className="group rounded-2xl border border-white/[0.08] bg-white/[0.03] p-8 transition hover:border-[#d9ad6f]/30 hover:bg-[#d9ad6f]/[0.04]"
+              className="group rounded-2xl border border-white/[0.08] bg-white/[0.03] p-8 transition hover:border-[#d98e6b]/30 hover:bg-[#d98e6b]/[0.04]"
             >
               <div className="flex items-center gap-4">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-[#d9ad6f]/20 bg-[#d9ad6f]/10 text-[#d9ad6f] transition group-hover:bg-[#d9ad6f]/20">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-[#d98e6b]/20 bg-[#d98e6b]/10 text-[#d98e6b] transition group-hover:bg-[#d98e6b]/20">
                   {s.icon}
                 </div>
-                <span className="font-serif text-3xl text-[#d9ad6f]/40">
+                <span className="font-serif text-3xl text-[#d98e6b]/40">
                   0{i + 1}
                 </span>
               </div>
               <h3 className="mt-6 text-xl font-medium">{s.title}</h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-[#f4ede0]/55">
+              <p className="mt-3 text-[15px] leading-relaxed text-[#f2eadc]/55">
                 {s.text}
               </p>
             </li>

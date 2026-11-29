@@ -1,4 +1,4 @@
-# MuseumVerse
+# Pastora
 
 1. `npm install`
 2. Copy `.env.example` to `.env.local`; set `MONGODB_URI` if MongoDB is not using the local default.
@@ -38,7 +38,7 @@ target set, recompile all target images together and update their indices.
 MindAR and Three.js are served from `public/vendor/`; image matching has no
 per-scan service charge and does not send the camera feed to a recognition API.
 
-For uploaded photos that do not match a saved exhibit, MuseumVerse uses a
+For uploaded photos that do not match a saved exhibit, Pastora uses a
 Transformers.js image-captioning model in the browser and searches Wikipedia
 with the generated caption. The model weights download from Hugging Face on
 first use and are cached by the browser; this path does not need a paid vision

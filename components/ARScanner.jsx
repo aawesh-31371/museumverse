@@ -54,7 +54,7 @@ export default function ARScanner() {
     if (!containerRef.current || starting) return;
     if (!window.isSecureContext) {
       setStatus("error");
-      setMessage("Camera access requires a secure HTTPS page. Open MuseumVerse through its HTTPS address.");
+      setMessage("Camera access requires a secure HTTPS page. Open Pastora through its HTTPS address.");
       return;
     }
     if (!navigator.mediaDevices?.getUserMedia) {
@@ -97,10 +97,10 @@ export default function ARScanner() {
           context.rect(8, 8, 1008, 240);
         }
         context.fill();
-        context.strokeStyle = "#d9ad6f";
+        context.strokeStyle = "#d98e6b";
         context.lineWidth = 8;
         context.stroke();
-        context.fillStyle = "#f4ede0";
+        context.fillStyle = "#f2eadc";
         context.font = "bold 54px Georgia, serif";
         context.textAlign = "center";
         context.textBaseline = "middle";
@@ -165,15 +165,14 @@ export default function ARScanner() {
   }
 
   return (
-    <main className="min-h-screen bg-[#0b0a08] text-[#f4ede0]">
+    <main className="min-h-screen bg-[#101512] text-[#f2eadc]">
       <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 md:hidden">
-        <a href="/" className="text-sm text-[#d9ad6f] hover:text-[#edc992]">← MuseumVerse</a>
         <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(300px,0.8fr)]">
           <section>
-            <p className="text-xs uppercase tracking-[0.3em] text-[#d9ad6f]">Camera image tracking</p>
+            <p className="text-xs uppercase tracking-[0.3em] text-[#d98e6b]">Camera image tracking</p>
             <h1 className="mt-3 font-serif text-4xl">Scan an exhibit</h1>
             <p className="mt-3 max-w-xl text-sm leading-6 text-white/60">
-              Allow camera access, then aim at an exhibit image registered with MuseumVerse.
+              Allow camera access, then aim at an exhibit image registered with Pastora.
               When it is recognized, its story and media appear here.
             </p>
 
@@ -185,7 +184,7 @@ export default function ARScanner() {
                 </div>
               )}
               {(status === "scanning" || status === "found") && (
-                <div className="pointer-events-none absolute inset-x-8 top-1/2 h-40 -translate-y-1/2 rounded-2xl border border-[#d9ad6f]/80 shadow-[0_0_0_999px_rgba(0,0,0,0.16)]" />
+                <div className="pointer-events-none absolute inset-x-8 top-1/2 h-40 -translate-y-1/2 rounded-2xl border border-[#d98e6b]/80 shadow-[0_0_0_999px_rgba(0,0,0,0.16)]" />
               )}
             </div>
 
@@ -193,7 +192,7 @@ export default function ARScanner() {
               <button
                 onClick={startScanner}
                 disabled={starting || status === "scanning" || status === "found" || !artifacts.length}
-                className="rounded-full bg-[#d9ad6f] px-6 py-3 text-sm font-semibold text-[#17120c] disabled:opacity-40"
+                className="rounded-full bg-[#d98e6b] px-6 py-3 text-sm font-semibold text-[#171512] disabled:opacity-40"
               >
                 {starting ? "Starting camera…" : "Start camera"}
               </button>
@@ -208,22 +207,22 @@ export default function ARScanner() {
 
           <aside className="space-y-5">
             {activeArtifact ? (
-              <article className="overflow-hidden rounded-3xl border border-[#d9ad6f]/30 bg-white/[0.04]">
+              <article className="overflow-hidden rounded-3xl border border-[#d98e6b]/30 bg-white/[0.04]">
                 {activeArtifact.imageUrl && <img src={activeArtifact.imageUrl} alt={activeArtifact.name} className="max-h-64 w-full object-cover" />}
                 <div className="p-6">
-                  <p className="text-xs uppercase tracking-[0.25em] text-[#d9ad6f]">Exhibit recognized</p>
+                  <p className="text-xs uppercase tracking-[0.25em] text-[#d98e6b]">Exhibit recognized</p>
                   <h2 className="mt-3 font-serif text-3xl">{activeArtifact.name}</h2>
                   {activeArtifact.period && <p className="mt-2 text-sm text-white/50">{activeArtifact.period}</p>}
                   <p className="mt-5 text-sm leading-7 text-white/75">{activeArtifact.summary || "Historical information will be added soon."}</p>
                   {activeArtifact.audioUrl && <audio className="mt-5 w-full" controls src={activeArtifact.audioUrl}>Audio guide</audio>}
                   {activeArtifact.videoUrl && <video className="mt-5 w-full rounded-xl" controls playsInline src={activeArtifact.videoUrl}>Exhibit video</video>}
-                  {activeArtifact.modelUrl && <a className="mt-5 inline-block text-sm text-[#d9ad6f] underline underline-offset-4" href={activeArtifact.modelUrl} target="_blank" rel="noreferrer">Open 3D reconstruction ↗</a>}
-                  {activeArtifact.url && <a className="mt-5 inline-block text-sm text-[#d9ad6f] underline underline-offset-4" href={activeArtifact.url} target="_blank" rel="noreferrer">Read more ↗</a>}
+                  {activeArtifact.modelUrl && <a className="mt-5 inline-block text-sm text-[#d98e6b] underline underline-offset-4" href={activeArtifact.modelUrl} target="_blank" rel="noreferrer">Open 3D reconstruction ↗</a>}
+                  {activeArtifact.url && <a className="mt-5 inline-block text-sm text-[#d98e6b] underline underline-offset-4" href={activeArtifact.url} target="_blank" rel="noreferrer">Read more ↗</a>}
                 </div>
               </article>
             ) : (
               <article className="rounded-3xl border border-white/10 bg-white/[0.03] p-6">
-                <p className="text-xs uppercase tracking-[0.25em] text-[#d9ad6f]">How to scan</p>
+                <p className="text-xs uppercase tracking-[0.25em] text-[#d98e6b]">How to scan</p>
                 <h2 className="mt-3 font-serif text-2xl">Supported exhibits</h2>
                 {artifacts.length ? (
                   <ul className="mt-5 space-y-3">
@@ -240,26 +239,26 @@ export default function ARScanner() {
             )}
 
             <article className="rounded-3xl border border-white/10 bg-white/[0.03] p-6">
-              <p className="text-xs uppercase tracking-[0.25em] text-[#d9ad6f]">Setup for your exhibits</p>
+              <p className="text-xs uppercase tracking-[0.25em] text-[#d98e6b]">Setup for your exhibits</p>
               <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-6 text-white/60">
                 <li>Compile the target image so the camera can track the supported exhibit.</li>
                 <li>Target order must match each record&apos;s <code>arTargetIndex</code>, starting at 0.</li>
                 <li>Exhibit history is loaded from MongoDB when the camera finds its target.</li>
                 <li>Open this page over HTTPS on a phone and allow camera access.</li>
               </ol>
-              <a className="mt-5 inline-block text-sm text-[#d9ad6f] underline underline-offset-4" href="/ar/compile">Prepare the Dancing Girl target locally →</a>
+              <a className="mt-5 inline-block text-sm text-[#d98e6b] underline underline-offset-4" href="/ar/compile">Prepare the Dancing Girl target locally →</a>
             </article>
           </aside>
         </div>
       </div>
       <div className="hidden min-h-screen place-items-center px-8 text-center md:grid">
         <div className="max-w-lg rounded-3xl border border-white/10 bg-white/[0.03] p-10">
-          <p className="text-xs uppercase tracking-[0.3em] text-[#d9ad6f]">Photo upload</p>
+          <p className="text-xs uppercase tracking-[0.3em] text-[#d98e6b]">Photo upload</p>
           <h1 className="mt-4 font-serif text-3xl">Upload an exhibit photo</h1>
           <p className="mt-4 text-sm leading-6 text-white/60">
             Camera scanning is available on mobile. On desktop, upload a photo to find its saved exhibit history.
           </p>
-          <a href="/#scan" className="mt-7 inline-flex rounded-full bg-[#d9ad6f] px-6 py-3 text-sm font-semibold text-[#17120c]">
+          <a href="/#scan" className="mt-7 inline-flex rounded-full bg-[#d98e6b] px-6 py-3 text-sm font-semibold text-[#171512]">
             Go to photo upload
           </a>
         </div>

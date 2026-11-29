@@ -3,8 +3,8 @@ import ArtifactSearchBar from "@/components/ArtifactSearchBar";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Search History | MuseumVerse",
-  description: "Search historical information about artifacts, monuments, and places.",
+  title: "Search Stories | Pastora",
+  description: "Search histories of objects, monuments, artworks, and historic places.",
 };
 
 async function searchWikipedia(query) {
@@ -25,7 +25,7 @@ async function searchWikipedia(query) {
     formatversion: "2",
   });
   const response = await fetch(`https://en.wikipedia.org/w/api.php?${params}`, {
-    headers: { "User-Agent": "MuseumVerse/1.0 (museum history search)" },
+    headers: { "User-Agent": "Pastora/1.0 (museum history search)" },
     next: { revalidate: 3600 },
     signal: AbortSignal.timeout(12000),
   });
@@ -58,11 +58,10 @@ export default async function SearchPage({ searchParams }) {
   return (
     <main className="museum-page">
       <div className="museum-page-shell">
-        <a href="/" className="museum-back-link">← MuseumVerse</a>
         <header className="museum-search-header">
-          <p className="museum-eyebrow">A world of stories</p>
-          <h1 className="museum-page-title">Find an artifact’s history.</h1>
-          <p className="museum-page-lede">Search monuments, artworks, and historic places to explore their stories.</p>
+          <p className="museum-eyebrow">Pastora story index</p>
+          <h1 className="museum-page-title">Follow a name into history.</h1>
+          <p className="museum-page-lede">Search objects, monuments, artworks, and places to find a useful first thread.</p>
           <ArtifactSearchBar compact />
         </header>
 

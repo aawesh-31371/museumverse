@@ -1,4 +1,4 @@
-# MuseumVerse image targets
+# Pastora image targets
 
 Compile all supported exhibit photos together with the MindAR image-target
 compiler and save its output here as `exhibits.mind`. The `/ar/compile` page

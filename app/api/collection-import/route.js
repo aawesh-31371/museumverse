@@ -19,7 +19,7 @@ export async function GET(request) {
     url.searchParams.set("limit", "12");
     url.searchParams.set("fields", FIELDS);
     url.searchParams.set("query[term][is_public_domain]", "true");
-    const response = await fetch(url, { headers: { "AIC-User-Agent": "MuseumVerse (artifact collection)" }, signal: AbortSignal.timeout(10000) });
+    const response = await fetch(url, { headers: { "AIC-User-Agent": "Pastora (artifact collection)" }, signal: AbortSignal.timeout(10000) });
     if (!response.ok) throw new Error("The museum collection API is unavailable.");
     const payload = await response.json();
     let databaseAvailable = true;
@@ -51,7 +51,7 @@ export async function POST(request) {
   try {
     const { id } = await request.json();
     if (!Number.isSafeInteger(Number(id)) || Number(id) <= 0) return NextResponse.json({ error: "Invalid artwork ID." }, { status: 400 });
-    const response = await fetch(`${API}/artworks/${Number(id)}?fields=${encodeURIComponent(FIELDS)}`, { headers: { "AIC-User-Agent": "MuseumVerse (artifact collection)" }, signal: AbortSignal.timeout(10000) });
+    const response = await fetch(`${API}/artworks/${Number(id)}?fields=${encodeURIComponent(FIELDS)}`, { headers: { "AIC-User-Agent": "Pastora (artifact collection)" }, signal: AbortSignal.timeout(10000) });
     if (!response.ok) return NextResponse.json({ error: "Artwork could not be loaded." }, { status: 404 });
     const { data: item } = await response.json();
     if (!item?.is_public_domain || !item.image_id) return NextResponse.json({ error: "Only public-domain artworks with an image can be imported." }, { status: 400 });

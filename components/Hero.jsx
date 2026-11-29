@@ -49,13 +49,6 @@ async function captionUploadedImage(file) {
   return captions?.[0]?.generated_text?.trim() || "";
 }
 
-const navLinks = [
-  { label: "How It Works", href: "#how" },
-  { label: "Scan", href: "#scan" },
-  { label: "Collections", href: "/collections" },
-  { label: "About", href: "#about" },
-];
-
 export default function Hero() {
   const router = useRouter();
   const inputRef = useRef(null);
@@ -163,7 +156,7 @@ export default function Hero() {
   }
 
   return (
-    <section id="scan" className="relative min-h-screen overflow-hidden">
+    <section id="scan" className="pastora-hero relative min-h-[calc(100svh-78px)] overflow-hidden">
       {/* Background image */}
       <Image
         src={HERO_IMAGE}
@@ -174,64 +167,45 @@ export default function Hero() {
       />
 
       {/* Overlays */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-[#0b0a08]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-[#101512]" />
       <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-transparent to-black/40" />
 
-      {/* Nav */}
-      <nav className="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-6 py-6 md:px-12">
-        <a href="#" className="font-serif text-2xl tracking-wide text-[#f4ede0]">
-          Museum<span className="text-[#d9ad6f]">Verse</span>
-        </a>
-        <ul className="hidden gap-8 md:flex">
-          {navLinks.map((l) => (
-            <li key={l.label}>
-              <a
-                href={l.href}
-                className="text-sm text-[#f4ede0]/70 transition hover:text-[#d9ad6f]"
-              >
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-12">
+      <div className="relative z-10 mx-auto max-w-7xl px-6 pt-5 md:px-12 md:pt-8">
         <ArtifactSearchBar />
       </div>
 
       {/* Hero content — split layout */}
-      <div className="relative z-10 mx-auto flex max-w-7xl flex-col gap-12 px-6 pb-32 pt-16 md:px-12 lg:flex-row lg:items-center lg:gap-16 lg:pt-24">
+      <div className="relative z-10 mx-auto flex max-w-7xl flex-col gap-12 px-6 pb-32 pt-16 md:px-12 xl:flex-row xl:items-center xl:gap-16 xl:pt-24">
         {/* Left — headline + text */}
         <div className="flex-1">
-          <p className="text-xs uppercase tracking-[0.35em] text-[#d9ad6f]">
-            Your journey into history begins here
+          <p className="text-xs uppercase tracking-[0.35em] text-[#d98e6b]">
+            An open archive for the curious
           </p>
 
-          <h1 className="mt-6 font-serif text-5xl font-medium leading-[1.08] md:text-6xl lg:text-7xl">
-            Scan, Discover,{" "}
-            <span className="italic text-[#d9ad6f]">Experience.</span>
+          <h1 className="mt-6 max-w-3xl font-serif text-5xl font-medium leading-[1.02] md:text-6xl lg:text-7xl">
+            The past is closer{" "}
+            <span className="italic text-[#d98e6b]">than you think.</span>
           </h1>
 
-          <p className="mt-6 max-w-lg text-lg leading-relaxed text-[#f4ede0]/70">
-            Scan a supported exhibit or upload its photo to reveal the history
-            saved in the MuseumVerse collection.
+          <p className="mt-6 max-w-lg text-base leading-8 text-[#f2eadc]/70 md:text-lg">
+            A sculpture. A weathered wall. A quiet object behind glass. Meet the stories that time left behind.
           </p>
 
           <div className="mt-10 flex flex-wrap gap-4">
             <a
-              href="#how"
-              className="rounded-full border border-[#d9ad6f]/50 px-7 py-3 text-sm font-medium text-[#d9ad6f] transition hover:bg-[#d9ad6f]/10"
+              href="/about#how-it-works"
+              className="rounded-full bg-[#d98e6b] px-7 py-3.5 text-sm font-semibold text-[#171512] transition hover:bg-[#e8a486]"
             >
-              See How It Works
+              How Pastora works <span aria-hidden="true">↗</span>
             </a>
             <a
-              href="#collections"
-              className="rounded-full border border-[#f4ede0]/20 px-7 py-3 text-sm text-[#f4ede0]/70 transition hover:bg-white/5"
+              href="/collections"
+              className="rounded-full border border-[#f2eadc]/20 px-7 py-3 text-sm text-[#f2eadc]/70 transition hover:bg-white/5"
             >
-              Browse Collections
+              Browse the collection <span aria-hidden="true">→</span>
             </a>
           </div>
+          <p className="mt-8 text-xs uppercase tracking-[0.19em] text-white/35">Look closer · find context · carry the story with you</p>
         </div>
 
         {/* Right — upload card */}
@@ -239,7 +213,7 @@ export default function Hero() {
           <div
             className={`relative overflow-hidden rounded-2xl border backdrop-blur-md transition-all ${
               dragging
-                ? "border-[#d9ad6f] bg-[#d9ad6f]/15"
+                ? "border-[#d98e6b] bg-[#d98e6b]/15"
                 : "border-white/15 bg-white/[0.06] hover:border-white/25"
             }`}
           >
@@ -281,13 +255,13 @@ export default function Hero() {
                 </div>
               ) : (
                 <div className="px-8 py-10 text-center">
-                  <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-[#d9ad6f]/30 bg-[#d9ad6f]/10 text-[#d9ad6f]">
+                  <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-[#d98e6b]/30 bg-[#d98e6b]/10 text-[#d98e6b]">
                     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
                       <path d="M12 16V4m-5 5 5-5 5 5" />
                       <path d="M4 16v4h16v-4" />
                     </svg>
                   </div>
-                  <p className="font-serif text-xl text-[#f4ede0]">
+                  <p className="font-serif text-xl text-[#f2eadc]">
                     Drop a supported exhibit photo here
                   </p>
                   <p className="mt-2 text-sm text-white/40">
@@ -296,7 +270,7 @@ export default function Hero() {
                   <button
                     type="button"
                     onClick={() => inputRef.current?.click()}
-                    className="mt-6 hidden rounded-full bg-[#d9ad6f] px-7 py-2.5 text-sm font-medium text-[#17120c] transition hover:bg-[#edc992] md:inline-flex"
+                    className="mt-6 hidden rounded-full bg-[#d98e6b] px-7 py-2.5 text-sm font-medium text-[#171512] transition hover:bg-[#e8a486] md:inline-flex"
                   >
                     Upload Photo
                   </button>
@@ -311,13 +285,13 @@ export default function Hero() {
             {preview && (
               <div className="flex items-center justify-between border-t border-white/10 bg-black/40 px-5 py-3">
                 <div className="min-w-0">
-                  <p className="truncate text-sm text-[#f4ede0]">{fileName}</p>
+                  <p className="truncate text-sm text-[#f2eadc]">{fileName}</p>
                   <p className="text-xs text-white/40">Ready to find its collection record</p>
                 </div>
                 <button
                   type="button"
                   onClick={removeImage}
-                  className="ml-4 shrink-0 text-xs text-[#d9ad6f] transition hover:text-white"
+                  className="ml-4 shrink-0 text-xs text-[#d98e6b] transition hover:text-white"
                 >
                   Remove
                 </button>
@@ -329,14 +303,14 @@ export default function Hero() {
             <button
               type="button"
               onClick={() => cameraInputRef.current?.click()}
-              className="rounded-full bg-[#d9ad6f] px-4 py-3 text-sm font-semibold text-[#17120c] transition hover:bg-[#edc992]"
+              className="rounded-full bg-[#d98e6b] px-4 py-3 text-sm font-semibold text-[#171512] transition hover:bg-[#e8a486]"
             >
               {preview ? "Take another photo" : "Take Photo"}
             </button>
             <button
               type="button"
               onClick={() => inputRef.current?.click()}
-              className="rounded-full border border-[#d9ad6f]/50 px-4 py-3 text-sm font-medium text-[#d9ad6f] transition hover:bg-[#d9ad6f]/10"
+              className="rounded-full border border-[#d98e6b]/50 px-4 py-3 text-sm font-medium text-[#d98e6b] transition hover:bg-[#d98e6b]/10"
             >
               {preview ? "Choose another" : "Choose from Gallery"}
             </button>
@@ -349,7 +323,7 @@ export default function Hero() {
           <button
             disabled={!preview || status === "loading" || status === "captioning"}
             onClick={identify}
-            className="mt-4 w-full rounded-full bg-[#d9ad6f] py-3.5 text-sm font-semibold text-[#17120c] transition hover:bg-[#edc992] disabled:cursor-not-allowed disabled:opacity-30"
+            className="mt-4 w-full rounded-full bg-[#d98e6b] py-3.5 text-sm font-semibold text-[#171512] transition hover:bg-[#e8a486] disabled:cursor-not-allowed disabled:opacity-30"
           >
             {status === "loading" || status === "captioning" ? (
               <span className="flex items-center justify-center gap-2">
@@ -366,7 +340,7 @@ export default function Hero() {
 
           {/* Result / Error */}
           {(status === "error" || status === "unmatched") && apiError && (
-            <div className={`mt-4 rounded-xl border px-5 py-4 ${status === "unmatched" ? "border-[#d9ad6f]/30 bg-[#d9ad6f]/[0.07]" : "border-red-500/30 bg-red-500/10"}`}>
+            <div className={`mt-4 rounded-xl border px-5 py-4 ${status === "unmatched" ? "border-[#d98e6b]/30 bg-[#d98e6b]/[0.07]" : "border-red-500/30 bg-red-500/10"}`}>
               <p className={`text-sm ${status === "unmatched" ? "text-[#e7d2af]" : "text-red-200"}`}>{apiError}</p>
               {status === "unmatched" && (
                 <form onSubmit={searchFallback} className="mt-4 flex gap-2">
@@ -379,9 +353,9 @@ export default function Hero() {
                     minLength={2}
                     maxLength={100}
                     required
-                    className="min-w-0 flex-1 rounded-lg border border-white/15 bg-black/30 px-3 py-2.5 text-sm text-white outline-none placeholder:text-white/35 focus:border-[#d9ad6f]/60"
+                    className="min-w-0 flex-1 rounded-lg border border-white/15 bg-black/30 px-3 py-2.5 text-sm text-white outline-none placeholder:text-white/35 focus:border-[#d98e6b]/60"
                   />
-                  <button type="submit" className="shrink-0 rounded-lg bg-[#d9ad6f] px-4 py-2.5 text-sm font-semibold text-[#17120c] transition hover:bg-[#edc992]">Find history</button>
+                  <button type="submit" className="shrink-0 rounded-lg bg-[#d98e6b] px-4 py-2.5 text-sm font-semibold text-[#171512] transition hover:bg-[#e8a486]">Find history</button>
                 </form>
               )}
             </div>
@@ -391,7 +365,7 @@ export default function Hero() {
       </div>
 
       {/* Bottom fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#0b0a08] to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#101512] to-transparent" />
     </section>
   );
 }
