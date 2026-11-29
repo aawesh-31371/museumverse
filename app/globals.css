@@ -88,14 +88,16 @@ a { text-decoration-thickness: from-font; }
 .pastora-menu-toggle span { display: block; width: 16px; height: 1px; margin: 5px auto; background: var(--pastora-paper); }
 
 .pastora-hero { background: #131713; }
-.pastora-hero > img { filter: saturate(.68); }
+.pastora-hero-background { background-position: center 46%; background-size: cover; filter: saturate(.82) contrast(1.04); transform: scale(1.015); }
 .pastora-hero::after { position: absolute; inset: 0; pointer-events: none; border: 1px solid rgba(242,234,220,.035); content: ""; }
 .pastora-hero .museum-search { border-color: rgba(217,142,107,.42); background: rgba(16,21,18,.9); }
 .pastora-hero .museum-search-icon { color: var(--pastora-clay); }
 .pastora-hero .museum-search-button { background: var(--pastora-clay); }
 .pastora-hero .museum-search-button:hover { background: #e8a486; }
-.pastora-hero .absolute.inset-0.bg-gradient-to-b { background-image: linear-gradient(to bottom, rgba(12,17,14,.77), rgba(12,17,14,.54) 52%, #101512); }
-.pastora-hero .absolute.inset-0.bg-gradient-to-r { background-image: linear-gradient(to right, rgba(12,17,14,.55), transparent 60%, rgba(12,17,14,.24)); }
+.pastora-hero .absolute.inset-0.bg-gradient-to-b { background-image: linear-gradient(to bottom, rgba(12,17,14,.70), rgba(12,17,14,.50) 52%, #101512); }
+.pastora-hero .absolute.inset-0.bg-gradient-to-r { background-image: linear-gradient(to right, rgba(12,17,14,.68), rgba(12,17,14,.18) 55%, rgba(12,17,14,.48)); }
+.pastora-hero-credit { position: absolute; z-index: 10; right: 24px; bottom: 16px; color: rgba(242,234,220,.42); font-size: 10px; letter-spacing: .03em; text-decoration: none; }
+.pastora-hero-credit:hover { color: rgba(242,234,220,.76); }
 .pastora-hero h1 { max-width: 760px; text-wrap: balance; }
 .pastora-hero .xl\:flex-row { align-items: center; }
 .pastora-hero .rounded-2xl.border.backdrop-blur-md { box-shadow: 0 28px 100px rgba(0,0,0,.35); }
@@ -238,4 +240,5 @@ a { text-decoration-thickness: from-font; }
 @media(min-width:761px) and (max-width:1200px) {
   .pastora-hero .pb-32 { padding-bottom: 76px; }
   .pastora-hero .pt-16 { padding-top: 54px; }
+  .pastora-hero-credit { right: 16px; bottom: 10px; font-size: 9px; }
 }

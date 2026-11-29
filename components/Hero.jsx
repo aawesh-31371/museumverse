@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import ArtifactSearchBar from "@/components/ArtifactSearchBar";
 
-const HERO_IMAGE = "/hero.jpeg";
+const HERO_IMAGE = "https://images.unsplash.com/photo-1576254232140-70c274d668c4?auto=format&fit=crop&crop=entropy&fm=jpg&ixlib=rb-4.1.0&q=85&w=2400&h=1350";
 
 let imageCaptionerPromise;
 
@@ -157,13 +156,11 @@ export default function Hero() {
 
   return (
     <section id="scan" className="pastora-hero relative min-h-[calc(100svh-78px)] overflow-hidden">
-      {/* Background image */}
-      <Image
-        src={HERO_IMAGE}
-        alt="Grand museum interior with golden lighting"
-        fill
-        priority
-        className="object-cover"
+      {/* Atmospheric sculpture gallery background */}
+      <div
+        aria-hidden="true"
+        className="pastora-hero-background absolute inset-0"
+        style={{ backgroundImage: `url("${HERO_IMAGE}")` }}
       />
 
       {/* Overlays */}
@@ -363,6 +360,15 @@ export default function Hero() {
 
         </div>
       </div>
+
+      <a
+        className="pastora-hero-credit"
+        href="https://unsplash.com/photos/view-photography-of-museum-interior-wRtN8AgpvLg"
+        target="_blank"
+        rel="noreferrer"
+      >
+        Gallery photograph · Matthieu Joannon / Unsplash
+      </a>
 
       {/* Bottom fade */}
       <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#101512] to-transparent" />
