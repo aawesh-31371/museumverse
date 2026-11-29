@@ -52,6 +52,16 @@ export default function ARScanner() {
 
   async function startScanner() {
     if (!containerRef.current || starting) return;
+    if (!window.isSecureContext) {
+      setStatus("error");
+      setMessage("Camera access requires a secure HTTPS page. Open MuseumVerse through its HTTPS address.");
+      return;
+    }
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setStatus("error");
+      setMessage("This browser does not support camera scanning. Try the latest Chrome or Safari, or upload a photo instead.");
+      return;
+    }
     setStarting(true);
     setActiveArtifact(null);
     setStatus("starting");
@@ -128,7 +138,14 @@ export default function ARScanner() {
         mindarRef.current = null;
       }
       setStatus("error");
-      setMessage(error.message || "Could not start the camera. Allow camera access and try again.");
+      const cameraMessages = {
+        NotAllowedError: "Camera permission was denied. Allow camera access for this site in your browser settings, then try again.",
+        PermissionDeniedError: "Camera permission was denied. Allow camera access for this site in your browser settings, then try again.",
+        NotFoundError: "No camera was found on this device.",
+        NotReadableError: "The camera is busy or unavailable. Close other apps using it, then try again.",
+        OverconstrainedError: "The requested camera is unavailable. Try another browser or use photo upload.",
+      };
+      setMessage(cameraMessages[error.name] || error.message || "Could not start the camera. Check site camera permission and try again.");
     } finally {
       setStarting(false);
     }

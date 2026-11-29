@@ -33,6 +33,7 @@ const navLinks = [
 export default function Hero() {
   const router = useRouter();
   const inputRef = useRef(null);
+  const cameraInputRef = useRef(null);
   const [selectedFile, setSelectedFile] = useState(null);
   const [preview, setPreview] = useState(null);
   const [fileName, setFileName] = useState("");
@@ -78,6 +79,7 @@ export default function Hero() {
     setFallbackQuery("");
     setStatus("idle");
     if (inputRef.current) inputRef.current.value = "";
+    if (cameraInputRef.current) cameraInputRef.current.value = "";
   }
 
   async function identify() {
@@ -216,6 +218,14 @@ export default function Hero() {
               className="sr-only"
               onChange={(e) => handleFile(e.target.files?.[0])}
             />
+            <input
+              ref={cameraInputRef}
+              type="file"
+              accept="image/*"
+              capture="environment"
+              className="sr-only"
+              onChange={(e) => handleFile(e.target.files?.[0])}
+            />
 
             {/* Drop / preview zone */}
             <div
@@ -226,8 +236,7 @@ export default function Hero() {
                 setDragging(false);
                 handleFile(e.dataTransfer.files[0]);
               }}
-              onClick={() => { if (!preview) inputRef.current?.click(); }}
-              className="flex min-h-[260px] cursor-pointer flex-col items-center justify-center"
+              className="flex min-h-[260px] flex-col items-center justify-center"
             >
               {preview ? (
                 <div className="relative h-[260px] w-full">
@@ -250,12 +259,12 @@ export default function Hero() {
                     Drop a supported exhibit photo here
                   </p>
                   <p className="mt-2 text-sm text-white/40">
-                    or choose a photo from your device
+                    Choose an option below to take a photo or select one from your device.
                   </p>
                   <button
                     type="button"
-                    onClick={(e) => { e.stopPropagation(); inputRef.current?.click(); }}
-                    className="mt-6 rounded-full bg-[#d9ad6f] px-7 py-2.5 text-sm font-medium text-[#17120c] transition hover:bg-[#edc992]"
+                    onClick={() => inputRef.current?.click()}
+                    className="mt-6 hidden rounded-full bg-[#d9ad6f] px-7 py-2.5 text-sm font-medium text-[#17120c] transition hover:bg-[#edc992] md:inline-flex"
                   >
                     Upload Photo
                   </button>
@@ -282,6 +291,23 @@ export default function Hero() {
                 </button>
               </div>
             )}
+          </div>
+
+          <div className="mt-4 grid grid-cols-2 gap-3 md:hidden">
+            <button
+              type="button"
+              onClick={() => cameraInputRef.current?.click()}
+              className="rounded-full bg-[#d9ad6f] px-4 py-3 text-sm font-semibold text-[#17120c] transition hover:bg-[#edc992]"
+            >
+              {preview ? "Take another photo" : "Take Photo"}
+            </button>
+            <button
+              type="button"
+              onClick={() => inputRef.current?.click()}
+              className="rounded-full border border-[#d9ad6f]/50 px-4 py-3 text-sm font-medium text-[#d9ad6f] transition hover:bg-[#d9ad6f]/10"
+            >
+              {preview ? "Choose another" : "Choose from Gallery"}
+            </button>
           </div>
 
           {fileError && (

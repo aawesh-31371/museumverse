@@ -13620,7 +13620,7 @@ class Zb {
           this.video.setAttribute("width", this.video.videoWidth), this.video.setAttribute("height", this.video.videoHeight), e();
         }), this.video.srcObject = r;
       }).catch((r) => {
-        console.log("getUserMedia error", r), t();
+        console.log("getUserMedia error", r), t(r);
       });
     });
   }
