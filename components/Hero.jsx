@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import ArtifactSearchBar from "@/components/ArtifactSearchBar";
 
-const HERO_IMAGE = "https://images.unsplash.com/photo-1576254232140-70c274d668c4?auto=format&fit=crop&crop=entropy&fm=jpg&ixlib=rb-4.1.0&q=85&w=2400&h=1350";
+const HERO_IMAGE = "https://images.unsplash.com/photo-1508180447769-224f9ba31221?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=2400&h=1350";
 
 let imageCaptionerPromise;
 
@@ -363,11 +363,11 @@ export default function Hero() {
 
       <a
         className="pastora-hero-credit"
-        href="https://unsplash.com/photos/view-photography-of-museum-interior-wRtN8AgpvLg"
+        href="https://unsplash.com/photos/person-inside-room-with-chairs-and-desks-gOVlUgMXr-M"
         target="_blank"
         rel="noreferrer"
       >
-        Gallery photograph · Matthieu Joannon / Unsplash
+        Gallery photograph · Kafai Liu / Unsplash
       </a>
 
       {/* Bottom fade */}
