@@ -1,0 +1,91 @@
+import mongoose from "mongoose";
+import { notFound } from "next/navigation";
+import { connectDB } from "@/lib/mongodb";
+import Artifact from "@/models/Artifact";
+
+export const dynamic = "force-dynamic";
+
+export const metadata = {
+  title: "Exhibit History | MuseumVerse",
+  description: "Explore the history of a MuseumVerse exhibit.",
+};
+
+export default async function ArtifactHistoryPage({ params }) {
+  if (!mongoose.Types.ObjectId.isValid(params.id)) notFound();
+
+  await connectDB();
+  const artifact = await Artifact.findById(params.id).select("-hash").lean();
+  if (!artifact) notFound();
+
+  return (
+    <main className="min-h-screen bg-[#0b0a08] px-5 py-8 text-[#f4ede0] sm:px-8">
+      <div className="mx-auto max-w-5xl">
+        <a href="/collections" className="text-sm text-[#d9ad6f] transition hover:text-[#edc992]">
+          ← Back to collection
+        </a>
+
+        <article className="mt-8 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03]">
+          {artifact.imageUrl && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={artifact.imageUrl}
+              alt={artifact.name}
+              className="max-h-[560px] w-full bg-black/30 object-contain"
+            />
+          )}
+
+          <div className="mx-auto max-w-3xl px-6 py-10 sm:px-10 sm:py-14">
+            <p className="text-xs uppercase tracking-[0.3em] text-[#d9ad6f]">Exhibit history</p>
+            <h1 className="mt-4 font-serif text-4xl leading-tight sm:text-5xl">{artifact.name}</h1>
+            {artifact.period && (
+              <p className="mt-3 text-sm uppercase tracking-wide text-white/50">{artifact.period}</p>
+            )}
+            <div className="mt-8 space-y-5 text-base leading-8 text-white/75">
+              {(artifact.summary || "History for this exhibit will be added soon.")
+                .split(/\n\s*\n/)
+                .map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+            </div>
+
+            {artifact.audioUrl && (
+              <section className="mt-9">
+                <h2 className="font-serif text-2xl">Audio guide</h2>
+                <audio className="mt-3 w-full" controls src={artifact.audioUrl}>Audio guide</audio>
+              </section>
+            )}
+            {artifact.videoUrl && (
+              <section className="mt-9">
+                <h2 className="font-serif text-2xl">Watch</h2>
+                <video className="mt-3 w-full rounded-2xl" controls playsInline src={artifact.videoUrl}>Exhibit video</video>
+              </section>
+            )}
+            {artifact.modelUrl && (
+              <a
+                className="mt-8 inline-flex text-sm text-[#d9ad6f] underline underline-offset-4"
+                href={artifact.modelUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Open 3D reconstruction ↗
+              </a>
+            )}
+            {artifact.url && (
+              <a
+                className="mt-8 inline-flex text-sm text-[#d9ad6f] underline underline-offset-4"
+                href={artifact.url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Read more ↗
+              </a>
+            )}
+            {artifact.source === "api" && (
+              <p className="mt-6 text-xs leading-5 text-white/40">
+                Artwork information: <a className="underline underline-offset-4" href="https://www.artic.edu/" target="_blank" rel="noreferrer">Art Institute of Chicago</a> (CC BY 4.0). Image is from a public-domain record.
+              </p>
+            )}
+          </div>
+        </article>
+      </div>
+    </main>
+  );
+}
