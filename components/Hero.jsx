@@ -10,7 +10,10 @@ const HERO_IMAGE = "/hero.jpeg";
 let imageCaptionerPromise;
 
 async function captionUploadedImage(file) {
-  const { pipeline } = await import("@huggingface/transformers");
+  const { pipeline } = await import(
+    /* webpackIgnore: true */
+    "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/+esm"
+  );
   imageCaptionerPromise ||= pipeline(
     "image-to-text",
     "Xenova/vit-gpt2-image-captioning",
