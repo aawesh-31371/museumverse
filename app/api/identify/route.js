@@ -2,6 +2,9 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Artifact from "@/models/Artifact";
 import { dHash, hamming } from "@/lib/hash";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { sampleArtifacts } from "@/lib/sample-artifacts";
 
 export const runtime = "nodejs";
 
@@ -24,7 +27,32 @@ export async function POST(req) {
     const buffer = Buffer.from(await file.arrayBuffer());
     const hash = await dHash(buffer);
 
-    await connectDB();
+    let starterMatch = null;
+    for (const item of sampleArtifacts) {
+      const reference = await readFile(path.join(process.cwd(), "public", item.imageUrl.replace(/^\//, "")));
+      const distance = hamming(hash, await dHash(reference));
+      if (!starterMatch || distance < starterMatch.distance) starterMatch = { item, distance };
+    }
+    if (starterMatch && starterMatch.distance <= THRESHOLD) {
+      const { item, distance } = starterMatch;
+      return NextResponse.json({
+        id: item.id,
+        source: "starter",
+        confidence: Math.round((1 - distance / 64) * 100),
+        name: item.name,
+        period: item.period,
+        summary: item.summary,
+        url: item.url,
+        imageUrl: item.imageUrl,
+      });
+    }
+
+    try {
+      await connectDB();
+    } catch (error) {
+      console.error("Artifact database is unavailable; using photo-history fallback:", error.message);
+      return NextResponse.json({ error: "No stored exhibit match; continue with image history search." }, { status: 404 });
+    }
     const all = await Artifact.find(
       { hash: { $type: "string" } },
       "name period summary url imageUrl hash"

@@ -2,6 +2,7 @@ import mongoose from "mongoose";
 import { notFound } from "next/navigation";
 import { connectDB } from "@/lib/mongodb";
 import Artifact from "@/models/Artifact";
+import { sampleArtifacts } from "@/lib/sample-artifacts";
 
 export const dynamic = "force-dynamic";
 
@@ -11,10 +12,15 @@ export const metadata = {
 };
 
 export default async function ArtifactHistoryPage({ params }) {
-  if (!mongoose.Types.ObjectId.isValid(params.id)) notFound();
-
-  await connectDB();
-  const artifact = await Artifact.findById(params.id).select("-hash").lean();
+  let artifact = sampleArtifacts.find((item) => item.id === params.id) || null;
+  if (!artifact && mongoose.Types.ObjectId.isValid(params.id)) {
+    try {
+      await connectDB();
+      artifact = await Artifact.findById(params.id).select("-hash").lean();
+    } catch (error) {
+      console.error("Artifact history could not load from MongoDB:", error.message);
+    }
+  }
   if (!artifact) notFound();
 
   return (

@@ -22,10 +22,17 @@ export async function GET(request) {
     const response = await fetch(url, { headers: { "AIC-User-Agent": "MuseumVerse (artifact collection)" }, signal: AbortSignal.timeout(10000) });
     if (!response.ok) throw new Error("The museum collection API is unavailable.");
     const payload = await response.json();
-    await connectDB();
-    const records = await Artifact.find({ externalId: { $in: (payload.data || []).map((item) => `artic:${item.id}`) } }, "externalId").lean();
+    let databaseAvailable = true;
+    let records = [];
+    try {
+      await connectDB();
+      records = await Artifact.find({ externalId: { $in: (payload.data || []).map((item) => `artic:${item.id}`) } }, "externalId").lean();
+    } catch (error) {
+      databaseAvailable = false;
+      console.error("Museum search is available, but imported status needs MongoDB:", error.message);
+    }
     const imported = new Set(records.map((item) => item.externalId));
-    return NextResponse.json({ results: (payload.data || []).filter((item) => item.image_id).map((item) => ({
+    return NextResponse.json({ databaseAvailable, results: (payload.data || []).filter((item) => item.image_id).map((item) => ({
       id: item.id,
       name: item.title,
       artist: item.artist_title || "",

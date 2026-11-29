@@ -1,6 +1,7 @@
 import CollectionGallery from "@/components/CollectionGallery";
 import { connectDB } from "@/lib/mongodb";
 import Artifact from "@/models/Artifact";
+import { sampleArtifacts } from "@/lib/sample-artifacts";
 
 export const dynamic = "force-dynamic";
 
@@ -11,7 +12,7 @@ export const metadata = {
 
 export default async function CollectionsPage() {
   let exhibits = [];
-  let unavailable = false;
+  let databaseUnavailable = false;
 
   try {
     await connectDB();
@@ -27,8 +28,9 @@ export default async function CollectionsPage() {
     }));
   } catch (error) {
     console.error("Collection page could not load exhibits:", error.message);
-    unavailable = true;
+    databaseUnavailable = true;
+    exhibits = sampleArtifacts;
   }
 
-  return <CollectionGallery exhibits={exhibits} unavailable={unavailable} />;
+  return <CollectionGallery exhibits={exhibits} databaseUnavailable={databaseUnavailable} />;
 }

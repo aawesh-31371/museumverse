@@ -4,12 +4,13 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import ArtifactSearchBar from "@/components/ArtifactSearchBar";
 
-export default function CollectionGallery({ exhibits, unavailable = false }) {
+export default function CollectionGallery({ exhibits, databaseUnavailable = false }) {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [period, setPeriod] = useState("all");
   const [museumQuery, setMuseumQuery] = useState("");
   const [museumResults, setMuseumResults] = useState([]);
+  const [museumDatabaseAvailable, setMuseumDatabaseAvailable] = useState(true);
   const [museumBusy, setMuseumBusy] = useState(false);
   const [museumMessage, setMuseumMessage] = useState("");
   const periods = useMemo(
@@ -30,6 +31,7 @@ export default function CollectionGallery({ exhibits, unavailable = false }) {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Search failed.");
       setMuseumResults(data.results || []);
+      setMuseumDatabaseAvailable(data.databaseAvailable !== false);
       if (!data.results?.length) setMuseumMessage("No public-domain artworks with images found. Try another search.");
     } catch (error) {
       setMuseumMessage(error.message);
@@ -90,11 +92,12 @@ export default function CollectionGallery({ exhibits, unavailable = false }) {
                 <h3 className="font-serif text-lg leading-snug">{item.name}</h3>
                 <p className="mt-1 text-xs text-white/45">{[item.artist, item.period].filter(Boolean).join(" · ")}</p>
                 {item.summary && <p className="mt-3 line-clamp-3 text-xs leading-5 text-white/55">{item.summary}</p>}
-                <button type="button" onClick={() => importArtwork(item.id)} disabled={museumBusy || item.imported} className="mt-4 w-full rounded-lg border border-[#d9ad6f]/35 px-3 py-2 text-sm text-[#e5c28f] disabled:opacity-45">{item.imported ? "Already in collection" : "Add to collection"}</button>
+                <button type="button" onClick={() => importArtwork(item.id)} disabled={museumBusy || item.imported || !museumDatabaseAvailable} className="mt-4 w-full rounded-lg border border-[#d9ad6f]/35 px-3 py-2 text-sm text-[#e5c28f] disabled:opacity-45">{item.imported ? "Already in collection" : museumDatabaseAvailable ? "Add to collection" : "Connect MongoDB to add"}</button>
               </div>
             </li>)}
           </ul>}
           <p className="mt-4 text-[11px] text-white/35">Metadata and images are from the Art Institute of Chicago. Descriptions are CC BY 4.0; images are filtered to public-domain records.</p>
+          {museumResults.length > 0 && !museumDatabaseAvailable && <p className="mt-2 text-xs text-[#e7d2af]/75">MongoDB is needed to save an artwork to your collection.</p>}
         </section>
 
         {exhibits.length > 0 && (
@@ -120,11 +123,13 @@ export default function CollectionGallery({ exhibits, unavailable = false }) {
           </div>
         )}
 
-        {unavailable ? (
-          <div className="mt-12 rounded-2xl border border-red-500/20 bg-red-500/[0.05] p-8 text-sm text-red-200/80">
-            The collection could not load. Check that MongoDB is running, then refresh this page.
+        {databaseUnavailable && (
+          <div className="mt-6 rounded-xl border border-[#d9ad6f]/20 bg-[#d9ad6f]/[0.05] px-5 py-4 text-sm text-[#e7d2af]/80">
+            Showing the included starter exhibit. Connect MongoDB to save imported artworks and build a persistent collection.
           </div>
-        ) : filtered.length === 0 ? (
+        )}
+
+        {filtered.length === 0 ? (
           <div className="mt-12 rounded-2xl border border-dashed border-white/10 bg-white/[0.02] p-10 text-center">
             <p className="font-serif text-2xl text-white/60">
               {exhibits.length ? "No exhibits match this search" : "No exhibits in the collection yet"}

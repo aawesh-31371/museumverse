@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Artifact from "@/models/Artifact";
+import { sampleArtifacts } from "@/lib/sample-artifacts";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -30,9 +31,16 @@ export async function GET() {
     });
   } catch (error) {
     console.error("AR exhibit lookup failed:", error.message);
-    return NextResponse.json(
-      { error: "Could not load supported exhibits. Check the database connection." },
-      { status: 503 }
-    );
+    return NextResponse.json({ artifacts: sampleArtifacts.filter((item) => Number.isInteger(item.arTargetIndex)).map((item) => ({
+      targetIndex: item.arTargetIndex,
+      name: item.name,
+      period: item.period,
+      summary: item.summary,
+      url: item.url,
+      imageUrl: item.imageUrl,
+      audioUrl: "",
+      videoUrl: "",
+      modelUrl: "",
+    })) });
   }
 }
